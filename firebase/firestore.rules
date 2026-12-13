@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOrganizer(eventId) {
+      return signedIn() &&
+        get(/databases/$(database)/documents/events/$(eventId)).data.organizerId == request.auth.uid;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update, delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /events/{eventId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.organizerId == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.end >= request.resource.data.start;
+      allow update: if signedIn() && (
+        resource.data.organizerId == request.auth.uid
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['participantIds'])
+      );
+      allow delete: if signedIn() && resource.data.organizerId == request.auth.uid;
+
+      match /participants/{participantId} {
+        allow read: if signedIn();
+        allow create: if isOrganizer(eventId) || (
+          signedIn() && participantId == request.auth.uid
+          && request.resource.data.role == 'volunteer'
+          && request.resource.data.status == 'confirmed'
+        );
+        allow update: if isOrganizer(eventId) || (
+          signedIn() && participantId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status == 'confirmed'
+        );
+        allow delete: if isOrganizer(eventId) || (signedIn() && participantId == request.auth.uid);
+      }
+
+      match /tasks/{taskId} {
+        allow read: if signedIn();
+        allow create, delete: if isOrganizer(eventId);
+        allow update: if isOrganizer(eventId) || (
+          signedIn() && resource.data.assigneeId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'assigneeId'])
+          && (request.resource.data.assigneeId == null
+              || request.resource.data.assigneeId == request.auth.uid)
+        );
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "49618509372",
+    "project_id": "volunteer-events-organizer",
+    "storage_bucket": "volunteer-events-organizer.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49618509372:android:564e9d7b1c5a61fb006d39",
+        "android_client_info": {
+          "package_name": "com.example.volunteer_events_organizer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA14bqaUedJHfWtnLeOrHJoeMwkpyOjIgM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

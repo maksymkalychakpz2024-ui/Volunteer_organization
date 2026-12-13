@@ -14,16 +14,12 @@ class AppShell extends StatelessWidget {
   final Widget child;
 
   static void goTo(BuildContext context, AppSection target) {
-    final String? route = switch (target) {
+    final String route = switch (target) {
       AppSection.home => AppRoutes.home,
+      AppSection.events => AppRoutes.events,
       AppSection.profile => AppRoutes.profile,
-      AppSection.events => null,
     };
 
-    if (route == null) {
-      showComingSoon(context);
-      return;
-    }
     if (ModalRoute.of(context)?.settings.name == route) return;
     Navigator.of(context).pushReplacementNamed(route);
   }
@@ -90,7 +86,10 @@ class _Sidebar extends StatelessWidget {
           IconButton(
             tooltip: 'Довідка',
             onPressed: () => showComingSoon(context),
-            icon: const Icon(Icons.help_outline, color: AppColors.textSecondary),
+            icon: const Icon(
+              Icons.help_outline,
+              color: AppColors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -180,7 +179,11 @@ class _TopBar extends StatelessWidget {
             child: const CircleAvatar(
               radius: 16,
               backgroundColor: AppColors.primary,
-              child: Icon(Icons.person_outline, size: 16, color: AppColors.onPrimary),
+              child: Icon(
+                Icons.person_outline,
+                size: 16,
+                color: AppColors.onPrimary,
+              ),
             ),
           ),
         ],

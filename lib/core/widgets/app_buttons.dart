@@ -15,6 +15,7 @@ class AppFilledButton extends StatelessWidget {
     this.icon,
     this.trailingIcon,
     this.expanded = false,
+    this.isLoading = false,
   });
 
   final String label;
@@ -24,19 +25,31 @@ class AppFilledButton extends StatelessWidget {
 
   final bool expanded;
 
+  final bool isLoading;
+
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      onPressed: onPressed,
+      onPressed: isLoading ? null : onPressed,
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.onPrimary,
-        minimumSize: Size(expanded ? double.infinity : 0.0, AppSpacing.controlHeight),
+        disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.6),
+        disabledForegroundColor: AppColors.onPrimary,
+        minimumSize: Size(
+          expanded ? double.infinity : 0.0,
+          AppSpacing.controlHeight,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.large),
         shape: const StadiumBorder(),
         textStyle: _buttonTextStyle,
       ),
-      child: _ButtonContent(label: label, icon: icon, trailingIcon: trailingIcon),
+      child: _ButtonContent(
+        label: label,
+        icon: icon,
+        trailingIcon: trailingIcon,
+        isLoading: isLoading,
+      ),
     );
   }
 }
@@ -104,11 +117,17 @@ class AppTextButton extends StatelessWidget {
 }
 
 class _ButtonContent extends StatelessWidget {
-  const _ButtonContent({required this.label, this.icon, this.trailingIcon});
+  const _ButtonContent({
+    required this.label,
+    this.icon,
+    this.trailingIcon,
+    this.isLoading = false,
+  });
 
   final String label;
   final IconData? icon;
   final IconData? trailingIcon;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -116,12 +135,22 @@ class _ButtonContent extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        if (icon != null) ...[
+        if (isLoading) ...[
+          const SizedBox(
+            width: 16,
+            height: 16,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              color: AppColors.onPrimary,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.small),
+        ] else if (icon != null) ...[
           Icon(icon, size: 20),
           const SizedBox(width: AppSpacing.small),
         ],
         Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
-        if (trailingIcon != null) ...[
+        if (trailingIcon != null && !isLoading) ...[
           const SizedBox(width: AppSpacing.small),
           Icon(trailingIcon, size: 20),
         ],

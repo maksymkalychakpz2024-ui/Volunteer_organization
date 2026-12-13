@@ -3,16 +3,17 @@ import 'package:volunteer_events_organizer/core/theme/app_colors.dart';
 
 abstract final class AppTheme {
   static ThemeData get light {
-    final colorScheme = ColorScheme.fromSeed(seedColor: AppColors.primary).copyWith(
-      primary: AppColors.primary,
-      onPrimary: AppColors.onPrimary,
-      primaryContainer: AppColors.primaryContainer,
-      onPrimaryContainer: AppColors.primary,
-      surface: AppColors.surface,
-      error: AppColors.error,
-      errorContainer: AppColors.errorContainer,
-      outline: AppColors.outline,
-    );
+    final colorScheme = ColorScheme.fromSeed(seedColor: AppColors.primary)
+        .copyWith(
+          primary: AppColors.primary,
+          onPrimary: AppColors.onPrimary,
+          primaryContainer: AppColors.primaryContainer,
+          onPrimaryContainer: AppColors.primary,
+          surface: AppColors.surface,
+          error: AppColors.error,
+          errorContainer: AppColors.errorContainer,
+          outline: AppColors.outline,
+        );
 
     final base = ThemeData(
       useMaterial3: true,

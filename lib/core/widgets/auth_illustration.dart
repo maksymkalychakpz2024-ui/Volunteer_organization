@@ -15,10 +15,7 @@ class AuthIllustration extends StatelessWidget {
       height: size,
       child: Stack(
         children: [
-          CustomPaint(
-            size: Size.square(size),
-            painter: _IllustrationPainter(),
-          ),
+          CustomPaint(size: Size.square(size), painter: _IllustrationPainter()),
           Positioned(
             left: 116 * scale,
             top: 38 * scale,
@@ -50,17 +47,18 @@ class _IllustrationPainter extends CustomPainter {
     final s = size.width / 280;
     Offset p(double x, double y) => Offset(x * s, y * s);
 
-    // Кільця на фоні
-    canvas.drawCircle(p(140, 140), 135 * s, _paint(Colors.white.withValues(alpha: 0.55)));
+    canvas.drawCircle(
+      p(140, 140),
+      135 * s,
+      _paint(Colors.white.withValues(alpha: 0.55)),
+    );
     canvas.drawCircle(p(140, 140), 110 * s, _paint(const Color(0xFFDCEEE5)));
 
-    // Світла «тінь» під фігурами
     canvas.drawOval(
       Rect.fromCenter(center: p(140, 200), width: 224 * s, height: 100 * s),
       _paint(const Color(0xFFB9D6C9).withValues(alpha: 0.6)),
     );
 
-    // Бічні фігури
     final sideColor = _paint(const Color(0xFF4D6558));
     canvas.drawRRect(
       RRect.fromRectAndCorners(
@@ -79,7 +77,6 @@ class _IllustrationPainter extends CustomPainter {
       sideColor,
     );
 
-    // Центральна фігура
     final mainColor = _paint(AppColors.primary);
     canvas.drawRRect(
       RRect.fromRectAndCorners(
@@ -90,12 +87,10 @@ class _IllustrationPainter extends CustomPainter {
       mainColor,
     );
 
-    // Голови
     canvas.drawCircle(p(82, 114), 19 * s, mainColor);
     canvas.drawCircle(p(198, 114), 19 * s, mainColor);
     canvas.drawCircle(p(140, 104), 22 * s, mainColor);
 
-    // Основа
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTWH(30 * s, 232 * s, 220 * s, 8 * s),
@@ -104,7 +99,6 @@ class _IllustrationPainter extends CustomPainter {
       _paint(const Color(0xFFD5E2DA)),
     );
 
-    // Іскорка зверху
     final c = p(140, 22);
     final r = 10 * s;
     final star = Path()
@@ -116,7 +110,6 @@ class _IllustrationPainter extends CustomPainter {
       ..close();
     canvas.drawPath(star, mainColor);
 
-    // Декоративні точки
     canvas.drawCircle(p(46, 76), 4 * s, mainColor);
     canvas.drawCircle(p(234, 80), 3 * s, mainColor);
   }

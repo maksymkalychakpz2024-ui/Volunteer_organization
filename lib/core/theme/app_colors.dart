@@ -21,6 +21,8 @@ abstract final class AppColors {
 
   static const Color info = Color(0xFF1F5B8A);
   static const Color infoContainer = Color(0xFFCFE5FF);
+  static const Color warning = Color(0xFF8A5A00);
+  static const Color warningContainer = Color(0xFFFFE9B8);
   static const Color successContainer = Color(0xFFB5F0D6);
 
   static const Color authGradientStart = Color(0xFFD0F5E2);

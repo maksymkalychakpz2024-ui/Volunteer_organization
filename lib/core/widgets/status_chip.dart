@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:volunteer_events_organizer/core/theme/app_colors.dart';
 import 'package:volunteer_events_organizer/core/theme/app_spacing.dart';
 
-enum StatusChipTone { neutral, danger }
+enum StatusChipTone { neutral, danger, success, info, warning, primary }
 
 class StatusChip extends StatelessWidget {
   const StatusChip({
@@ -18,9 +18,14 @@ class StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDanger = tone == StatusChipTone.danger;
-    final background = isDanger ? AppColors.errorContainer : AppColors.chip;
-    final foreground = isDanger ? AppColors.error : AppColors.textSecondary;
+    final (Color background, Color foreground) = switch (tone) {
+      StatusChipTone.neutral => (AppColors.chip, AppColors.textSecondary),
+      StatusChipTone.danger => (AppColors.errorContainer, AppColors.error),
+      StatusChipTone.success => (AppColors.successContainer, AppColors.primary),
+      StatusChipTone.info => (AppColors.infoContainer, AppColors.info),
+      StatusChipTone.warning => (AppColors.warningContainer, AppColors.warning),
+      StatusChipTone.primary => (AppColors.primary, AppColors.onPrimary),
+    };
 
     return Container(
       padding: const EdgeInsets.symmetric(

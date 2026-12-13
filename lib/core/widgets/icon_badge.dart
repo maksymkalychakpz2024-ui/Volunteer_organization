@@ -26,8 +26,9 @@ class IconBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: background,
         shape: circular ? BoxShape.circle : BoxShape.rectangle,
-        borderRadius:
-            circular ? null : BorderRadius.circular(AppSpacing.radiusMedium),
+        borderRadius: circular
+            ? null
+            : BorderRadius.circular(AppSpacing.radiusMedium),
       ),
       child: Icon(icon, color: foreground, size: size / 2),
     );

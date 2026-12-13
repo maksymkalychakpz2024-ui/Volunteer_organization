@@ -2,28 +2,6 @@ enum TaskPriority { high, medium, low }
 
 enum TaskStatus { newTask, inProgress, done }
 
-class MockUser {
-  const MockUser({
-    required this.firstName,
-    required this.greetingName,
-    required this.lastName,
-    required this.email,
-    required this.phone,
-    required this.roleLabel,
-  });
-
-  final String firstName;
-
-  final String greetingName;
-  final String lastName;
-  final String email;
-  final String phone;
-  final String roleLabel;
-
-  String get fullName => '$firstName $lastName';
-  String get initials => '${firstName[0]}${lastName[0]}';
-}
-
 class MockEvent {
   const MockEvent({
     required this.day,
@@ -59,15 +37,6 @@ class MockTask {
 }
 
 abstract final class MockData {
-  static const MockUser user = MockUser(
-    firstName: 'Іван',
-    greetingName: 'Іване',
-    lastName: 'Петренко',
-    email: 'ivan.petrenko@example.com',
-    phone: '+380 67 123 45 67',
-    roleLabel: 'Волонтер',
-  );
-
   static const List<MockEvent> upcomingEvents = [
     MockEvent(
       day: '12',
