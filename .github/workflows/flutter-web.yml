@@ -129,9 +129,6 @@ jobs:
           name: web-${{ needs.build.outputs.target }}
           path: build/web
 
-      # Секрет FIREBASE_SERVICE_ACCOUNT містить JSON сервісного акаунта.
-      # Якщо його створено командою `firebase init hosting:github`, то назва
-      # секрету матиме вигляд FIREBASE_SERVICE_ACCOUNT_<ID_ПРОЄКТУ>: тоді змініть її нижче.
       - name: Deploy
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
